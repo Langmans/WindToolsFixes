@@ -30,14 +30,21 @@ WindTools = nil
 ---@field Icon Texture?
 ---@field IconBorder Texture?
 
----A row of the item list.
----@class AuctionHouseItemListRow : Button
+---A row of the item list, as far as WindTools reads it; the addon's stand-in rows have this shape too.
+---@class AuctionHouseItemListRow
 ---@field cells AuctionHouseTableCell[]?
+---@field SelectedHighlight Texture?
+
+---The addon's stand-in for a row: always has its cells table, only [2] filled.
+---@class WindToolsFixesStandInRow : AuctionHouseItemListRow
+---@field cells AuctionHouseTableCell[]
 
 ---The target frame inside the ScrollBox, its children the rows.
----@class AuctionHouseItemListScrollTarget : Frame
+---@class AuctionHouseItemListScrollTarget
+---@field GetNumChildren fun(self: AuctionHouseItemListScrollTarget): number
 ---@field GetChildren fun(self: AuctionHouseItemListScrollTarget): AuctionHouseItemListRow ...
 
----The item list's ScrollBox (Blizzard_AuctionHouseItemList.xml).
----@class AuctionHouseItemListScrollBox : Frame
+---The item list's ScrollBox (Blizzard_AuctionHouseItemList.xml), as far as WindTools reads it; the
+---addon's stand-in list has this shape too.
+---@class AuctionHouseItemListScrollBox
 ---@field ScrollTarget AuctionHouseItemListScrollTarget
