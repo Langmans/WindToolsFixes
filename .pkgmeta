@@ -1,0 +1,8 @@
+package-as: WindToolsFixes
+
+ignore:
+  - annotations
+  - coverage
+  - tests
+  - windtoolsfixes-dev-1.rockspec
+  - stylua.toml

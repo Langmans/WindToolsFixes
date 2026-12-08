@@ -1,0 +1,35 @@
+-- WindTools' Already Known in the auction house, with the addon's guard around it.
+
+describe("Already Known in the auction house", function()
+    it("still colours the browse list, where the second cell is the item", function()
+        local client = NewClient({ rows = { { icon = true }, { icon = true } } })
+        client:UpdateList()
+        assert.equal(2, client.AK.coloured)
+    end)
+
+    it("skips a list whose second cell is a price cell, instead of erroring", function()
+        local client = NewClient({ rows = { { icon = false }, { icon = false } } })
+        assert.has_no.errors(function()
+            client:UpdateList()
+        end)
+        assert.equal(0, client.AK.coloured)
+    end)
+
+    it("ignores rows without an item, as WindTools does", function()
+        local client = NewClient({ rows = { { icon = false, itemID = false }, { icon = true } } })
+        client:UpdateList()
+        assert.equal(1, client.AK.coloured)
+    end)
+
+    it("handles an empty list", function()
+        local client = NewClient()
+        client:UpdateList()
+        assert.equal(0, client.AK.coloured)
+    end)
+
+    it("does nothing when WindTools has no Already Known module", function()
+        assert.has_no.errors(function()
+            NewClient({ noModule = true })
+        end)
+    end)
+end)

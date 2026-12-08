@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: WindTools Fixes
+## Notes: Keeps ElvUI_WindTools' Already Known from erroring on auction house lists it does not understand.
+## Author: Langmans
+## Version: @project-version@
+## RequiredDeps: ElvUI_WindTools
+## X-License: MIT
+
+AlreadyKnown.lua
