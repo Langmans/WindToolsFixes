@@ -4,6 +4,8 @@
 ## Author: Langmans
 ## Version: @project-version@
 ## RequiredDeps: ElvUI_WindTools
+## OptionalDeps: _DebugLog
 ## X-License: MIT
 
+Debug.lua
 AlreadyKnown.lua

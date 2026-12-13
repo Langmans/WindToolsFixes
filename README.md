@@ -22,6 +22,9 @@ the real row's item cell (the one with `Icon` and `IconBorder`) and its `Selecte
 real one. WindTools' own known-item checks then colour the real textures. Blizzard's rows are only
 read, never written, so they are not tainted. The stand-in rows are made once and reused.
 
+With _DebugLog installed, `Debug.lua` logs whether WindTools' module was there and which column has
+the item, in a tab of its own under `/dl`.
+
 ## Development
 
 ```

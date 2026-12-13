@@ -11,12 +11,18 @@
 -- WindTools hooks with AceHook's SecureHook and the method name "AuctionHouse", which AceHook
 -- looks up on the module at every call, so replacing the method here is enough.
 
+local _, ns = ... ---@type string, AddonNamespace
+
 local ipairs = ipairs
 local select = select
 local unpack = unpack
 
 local AK = WindTools[1]:GetModule("AlreadyKnown", true)
-if not AK then return end
+if not AK then
+    ns.Log("start", "Already Known", "not in WindTools")
+    return
+end
+ns.Log("start", "Already Known fixed")
 
 ---The stand-in rows, in list order; each is reused from update to update.
 ---@type WindToolsFixesStandInRow[]
@@ -36,12 +42,22 @@ local standInList = {
     },
 }
 
----The row's item cell: the one with the icon WindTools colours.
+-- The item cell's column as the log has it last.
+local column ---@type number?
+
+---The row's item cell: the one with the icon WindTools colours. The log has its column when that
+---changed.
 ---@param cells AuctionHouseTableCell[]
 ---@return AuctionHouseTableCell?
 local function ItemCell(cells)
-    for _, cell in ipairs(cells) do
-        if cell.Icon and cell.IconBorder then return cell end
+    for i, cell in ipairs(cells) do
+        if cell.Icon and cell.IconBorder then
+            if i ~= column then
+                column = i
+                ns.Log("list", "item in column " .. i)
+            end
+            return cell
+        end
     end
 end
 

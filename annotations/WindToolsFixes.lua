@@ -48,3 +48,14 @@ WindTools = nil
 ---addon's stand-in list has this shape too.
 ---@class AuctionHouseItemListScrollBox
 ---@field ScrollTarget AuctionHouseItemListScrollTarget
+
+---_DebugLog's global (a window of log tabs); nil when it is not loaded.
+---@class DebugLogApi
+---@field DebugLog fun(tab: string, format: string, ...: string) adds a line to the tab, made on first use
+
+---@type DebugLogApi?
+DLAPI = nil
+
+---The namespace the addon's files share.
+---@class AddonNamespace
+---@field Log fun(category: string, text: string, problem: string?)
