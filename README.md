@@ -3,6 +3,10 @@
 Small fixes for [ElvUI_WindTools](https://github.com/wind-addons/ElvUI_WindTools) that live
 outside it, so a WindTools update does not undo them. WoW: Forever (16001).
 
+> [!NOTE]
+> **Inspiration:** a Lua error in WindTools' Already Known module. Rather than patch WindTools, I
+> put the fix in an addon of its own.
+
 ## Fixes
 
 - **Already Known in the auction house.** WindTools colours known items by taking each row's
