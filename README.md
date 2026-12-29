@@ -32,7 +32,7 @@ the item, in a tab of its own under `/dl`.
 ## Development
 
 ```
-..\Huntsworn\.lua\bin\lua.exe tests\check.lua
+..\.lua\bin\lua.exe tests\check.lua
 ```
 
 Lint (StyLua, WoW Lua LS) and the busted specs with 100% line coverage; `tests\setup-lua.ps1`
